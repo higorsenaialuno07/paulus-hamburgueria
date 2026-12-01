@@ -20,6 +20,11 @@ const PREBUNDLE = [...Object.keys(dependencies).filter((name) => !NOT_PREBUNDLED
 
 export default defineConfig({
   optimizeDeps: { include: PREBUNDLE },
+  build: {
+    rolldownOptions: {
+      external: [/^node:/],
+    },
+  },
   plugins: [
     base44({
       hmrNotifier: true,
