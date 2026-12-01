@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 99%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 358 78% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 33% 96%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 40 20% 95%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 47 100% 50%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 88%;
+    --ring: 358 78% 46%;
+    --chart-1: 358 78% 46%;
+    --chart-2: 47 100% 50%;
+    --chart-3: 140 67% 32%;
+    --chart-4: 0 0% 10%;
+    --chart-5: 20 80% 55%;
+    --radius: 1rem;
+
+    --brand-red: 358 78% 46%;
+    --brand-yellow: 47 100% 50%;
+    --brand-green: 140 67% 32%;
+
+    --font-heading: "Baloo 2", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Baloo 2", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brand-cream text-brand-graphite font-body antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: #ffc700;
+    color: #1a1a1a;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rays-yellow {
+    background-image: repeating-linear-gradient(
+      108deg,
+      hsl(var(--brand-yellow) / 0.16) 0 2px,
+      transparent 2px 24px
+    );
+  }
+
+  .rise-in {
+    animation: rise-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
